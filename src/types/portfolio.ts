@@ -34,7 +34,13 @@ export interface ProjectCaseStudy {
     frontend: string[];
     infrastructure: string[];
   };
-  schematicType: 'bidding-cqrs' | 'dispatch-rbac' | 'realtime-ai' | 'commerce-ledger' | 'concurrency-lock';
+  schematicType:
+    | 'bidding-cqrs'
+    | 'dispatch-rbac'
+    | 'realtime-ai'
+    | 'commerce-ledger'
+    | 'concurrency-lock'
+    | 'multitier-api';
 }
 
 export interface ExperienceEntry {

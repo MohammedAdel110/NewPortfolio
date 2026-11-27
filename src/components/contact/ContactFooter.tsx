@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { ArrowUp, ArrowUpRight, Check, Copy, Mail } from 'lucide-react';
+import { ArrowUp, ArrowUpRight, Check, Copy, Download, Mail, Phone } from 'lucide-react';
 import { toast } from 'sonner';
 import { PROFILE } from '../../data/portfolioData';
 import { useSmoothScroll } from '../layout/SmoothScrollProvider';
@@ -36,10 +36,10 @@ export function ContactFooter() {
             className="absolute inset-0 pointer-events-none hero-ambient"
           />
 
-          <div className="relative max-w-[640px]">
+          <div className="relative max-w-[700px]">
             <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-500/12 border border-emerald-500/25 text-[13.5px] font-semibold text-emerald-700 dark:text-emerald-300 mb-5">
               <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
-              Open to Full-Stack .NET &amp; UI/UX Roles
+              {PROFILE.availability}
             </div>
 
             <h2 className="text-3xl sm:text-5xl font-extrabold tracking-[-0.04em] leading-[1.08] text-ink">
@@ -50,15 +50,15 @@ export function ContactFooter() {
             </h2>
 
             <p className="mt-4 text-[17px] sm:text-[18.5px] leading-[1.68] text-ink-secondary">
-              Reach out directly for full-time engineering roles, product collaborations, or .NET
-              architecture consulting.
+              Available in Cairo or remote for Backend &amp; Full-Stack .NET engineering roles,
+              RESTful API &amp; Clean Architecture builds, and full-cycle web applications.
             </p>
 
-            <div className="mt-8 flex flex-wrap items-center gap-3.5">
+            <div className="mt-8 flex flex-wrap items-center gap-3">
               <button
                 type="button"
                 onClick={handleCopyEmail}
-                className="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-full bg-ink text-canvas hover:opacity-90 text-[15.5px] font-semibold transition-opacity cursor-pointer shadow-sm"
+                className="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-full bg-ink text-canvas hover:opacity-90 text-[15px] font-semibold transition-opacity cursor-pointer shadow-sm"
               >
                 {copied ? (
                   <>
@@ -68,17 +68,34 @@ export function ContactFooter() {
                 ) : (
                   <>
                     <Copy className="w-4 h-4" strokeWidth={1.85} />
-                    <span>Copy email address</span>
+                    <span>Copy email</span>
                   </>
                 )}
               </button>
 
               <a
+                href={PROFILE.cvUrl}
+                download="Mohamed_Adel_CV.pdf"
+                className="inline-flex items-center gap-2 px-5 py-3.5 rounded-full bg-surface-muted hover:bg-line border border-line-strong text-[15px] font-semibold text-ink transition-colors"
+              >
+                <Download className="w-4 h-4 text-accent" strokeWidth={2} />
+                <span>Download CV (PDF)</span>
+              </a>
+
+              <a
                 href={`mailto:${PROFILE.email}`}
-                className="inline-flex items-center gap-2 px-5 py-3.5 rounded-full bg-surface-muted hover:bg-line border border-line-strong text-[15px] font-medium text-ink transition-colors"
+                className="inline-flex items-center gap-2 px-4.5 py-3.5 rounded-full bg-surface-muted hover:bg-line border border-line text-[14.5px] font-medium text-ink transition-colors"
               >
                 <Mail className="w-4 h-4 text-ink-muted" strokeWidth={1.75} />
-                <span className="font-mono text-[14px]">{PROFILE.email}</span>
+                <span className="font-mono text-[13.5px]">{PROFILE.email}</span>
+              </a>
+
+              <a
+                href={PROFILE.phoneHref}
+                className="inline-flex items-center gap-2 px-4.5 py-3.5 rounded-full bg-surface-muted hover:bg-line border border-line text-[14.5px] font-medium text-ink transition-colors"
+              >
+                <Phone className="w-4 h-4 text-ink-muted" strokeWidth={1.75} />
+                <span className="font-mono text-[13.5px]">{PROFILE.phone}</span>
               </a>
             </div>
           </div>
@@ -86,9 +103,18 @@ export function ContactFooter() {
 
         {/* Minimal Footer Colophon */}
         <div className="mt-12 pt-6 border-t border-line flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-[14.5px] font-medium text-ink-muted">
-          <div>© {new Date().getFullYear()} Mohamed Adel · Cairo, Egypt</div>
+          <div>© {new Date().getFullYear()} {PROFILE.fullName} · Cairo, Egypt</div>
 
           <div className="flex items-center gap-6">
+            <a
+              href={PROFILE.cvUrl}
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex items-center gap-1 hover:text-ink transition-colors"
+            >
+              <span>Resume PDF</span>
+              <ArrowUpRight className="w-4 h-4" strokeWidth={1.75} />
+            </a>
             <a
               href={PROFILE.github}
               target="_blank"

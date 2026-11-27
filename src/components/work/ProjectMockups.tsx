@@ -9,6 +9,7 @@ import {
   MonitorUp,
   Navigation,
   PackageCheck,
+  Server,
   ShieldCheck,
   Sparkles,
   TrendingUp,
@@ -652,6 +653,98 @@ function AwladRizkMockup() {
   );
 }
 
+/* 6. BOOKSTORE SUITE — Interactive 4-Tier API & DAL Architecture Explorer */
+function BookStoreMockup() {
+  const [selectedEndpoint, setSelectedEndpoint] = useState<number>(0);
+
+  const endpoints = [
+    {
+      method: 'GET',
+      route: '/api/books?genre=cs',
+      status: '200 OK · 12ms',
+      dal: 'LINQ: Books.Include(b => b.Author).AsNoTracking()',
+      sql: 'SELECT b.Id, b.Title, a.Name FROM Books b JOIN Authors a ...',
+    },
+    {
+      method: 'POST',
+      route: '/api/orders/checkout',
+      status: '201 Created · 24ms',
+      dal: 'EF Core: DbContext.Database.BeginTransactionAsync()',
+      sql: 'INSERT INTO Orders ...; UPDATE Books SET Stock = Stock - @Qty',
+    },
+  ];
+
+  const active = endpoints[selectedEndpoint];
+
+  return (
+    <div
+      onClick={(e) => e.stopPropagation()}
+      className="mockup-stage rounded-2xl p-4 sm:p-6 text-left select-none"
+    >
+      {/* Header */}
+      <div className="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-line">
+        <div className="flex items-center gap-2">
+          <Server className="w-4.5 h-4.5 text-accent" strokeWidth={2} />
+          <span className="text-[15px] font-bold text-ink">Swagger · 4-Tier BookStore API</span>
+        </div>
+        <span className="px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-[12.5px] font-mono font-semibold text-emerald-700 dark:text-emerald-300">
+          {active.status}
+        </span>
+      </div>
+
+      {/* Interactive Endpoint Selector */}
+      <div className="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+        {endpoints.map((ep, idx) => {
+          const isSelected = idx === selectedEndpoint;
+          return (
+            <button
+              key={ep.route}
+              type="button"
+              onClick={() => setSelectedEndpoint(idx)}
+              className={`p-3 rounded-xl border text-left transition-all cursor-pointer flex items-center gap-2.5 ${
+                isSelected
+                  ? 'bg-surface border-accent ring-1 ring-accent/30 shadow-xs'
+                  : 'bg-surface/65 border-line hover:bg-surface'
+              }`}
+            >
+              <span
+                className={`px-2 py-0.5 rounded font-mono text-[11.5px] font-bold shrink-0 ${
+                  ep.method === 'GET'
+                    ? 'bg-sky-500/15 text-sky-700 dark:text-sky-300'
+                    : 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-300'
+                }`}
+              >
+                {ep.method}
+              </span>
+              <span className="font-mono text-[13px] font-semibold text-ink truncate">
+                {ep.route}
+              </span>
+            </button>
+          );
+        })}
+      </div>
+
+      {/* Multi-Tier Trace Readout */}
+      <div className="mt-3.5 space-y-2">
+        <div className="p-3 rounded-xl bg-surface border border-line">
+          <div className="text-[11.5px] font-mono font-semibold text-accent">
+            TIER 02–03 · C# OOP + EF CORE LINQ DAL
+          </div>
+          <div className="mt-1 font-mono text-[12.5px] text-ink truncate">{active.dal}</div>
+        </div>
+        <div className="p-3 rounded-xl bg-surface border border-line">
+          <div className="text-[11.5px] font-mono font-semibold text-ink-muted">
+            TIER 01 · SQL SERVER / T-SQL EXECUTION
+          </div>
+          <div className="mt-1 font-mono text-[12.5px] text-ink-secondary truncate">
+            {active.sql}
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
 export function ProjectVisualMockup({ project }: { project: ProjectCaseStudy }) {
   switch (project.schematicType) {
     case 'bidding-cqrs':
@@ -664,5 +757,7 @@ export function ProjectVisualMockup({ project }: { project: ProjectCaseStudy }) 
       return <KhalifaMockup />;
     case 'concurrency-lock':
       return <AwladRizkMockup />;
+    case 'multitier-api':
+      return <BookStoreMockup />;
   }
 }
